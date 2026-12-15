@@ -784,7 +784,7 @@
           <div class="row justify-content-center">
             <div class="col-lg-8">
               <div class="contact-form">
-                <form id="contact-form" action="assets/contact.php" method="post" data-toggle="validator" aria-label="Formulario de contacto">
+                <form id="contact-form" action="https://wa.me/5493764825138" method="get" target="_blank" aria-label="Formulario de contacto">
                   <div class="row">
                     <div class="col-md-6">
                       <div class="single-form form-group">
@@ -824,7 +824,7 @@
                     <p class="form-message" role="alert" aria-live="polite"></p>
                     <div class="col-md-12">
                       <div class="single-form form-group text-center">
-                        <button type="submit" class="main-btn" aria-label="Enviar formulario de contacto">Enviar mensaje</button>
+                        <button type="submit" class="main-btn" aria-label="Enviar consulta por WhatsApp">Enviar por WhatsApp</button>
                       </div>
                     </div>
                   </div>
@@ -899,7 +899,6 @@
     <script defer src="assets/js/popper.min.js"></script>
 
     <!--====== Ajax Contact js ======-->
-    <script defer src="assets/js/ajax-contact.js"></script>
 
     <!--====== Scrolling Nav js ======-->
     <script defer src="assets/js/jquery.easing.min.js"></script>
@@ -918,31 +917,18 @@
     <script defer src="assets/js/lightbox.js"></script>
 
     <script defer src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script defer>
-      window.addEventListener("DOMContentLoaded", function () {
-        $(document).ready(function () {
-          $("#contact-form").on("submit", function (e) {
-            e.preventDefault();
-
-            $.ajax({
-              type: "POST",
-              url: "assets/contact.php",
-              data: $(this).serialize(),
-              dataType: "json",
-              success: function (response) {
-                if (response.success) {
-                  alert(response.message);
-                  $("#contact-form")[0].reset();
-                } else {
-                  alert(response.message);
-                }
-              },
-              error: function () {
-                alert("Error al enviar el mensaje. Inténtalo de nuevo.");
-              },
-            });
-          });
-        });
+    <script>
+      // El formulario abre WhatsApp con la consulta ya escrita
+      document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = this.elements;
+        var v = function (n) { return f[n].value.trim(); };
+        var texto = "¡Hola Todo Fibra! Soy " + v("name") + ".\n" +
+          "Motivo: " + v("subject") + "\n\n" +
+          v("message") + "\n\n" +
+          "Email: " + v("email") + "\n" +
+          "Teléfono: " + v("phone");
+        window.open("https://wa.me/5493764825138?text=" + encodeURIComponent(texto), "_blank", "noopener");
       });
     </script>
   </body>
