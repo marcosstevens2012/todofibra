@@ -13,9 +13,10 @@ h2{font-size:min(5.2vw,8.6vh)}
 .scene{position:relative;min-height:100vh;padding:var(--top) var(--pad) var(--bot);display:grid;align-content:center;background:var(--bg);color:var(--fg)}
 .piedra{--bg:var(--piedra);--fg:var(--hondo)}.claro{--bg:var(--claro);--fg:var(--hondo)}.hondo{--bg:var(--hondo);--fg:#fff}
 .js,.js body{overflow:hidden}
-.js main{position:fixed;inset:0}
+.js main{position:absolute;inset:0}
 .js .scene{position:absolute;inset:0;min-height:0;visibility:hidden;overflow:hidden}
 .js .scene.on,.js .scene.leaving{visibility:visible}
+.scene:focus{outline:none}
 .js .scene.on{z-index:3}.js .scene.leaving{z-index:1}
 .wave{position:fixed;inset:0;z-index:2;background:var(--agua);visibility:hidden;pointer-events:none}
 
@@ -127,5 +128,6 @@ html:not(.js) :is(.list,.stepper,.plan,.data,.home .hint,#contact-form){display:
  label{gap:1px}form{gap:1vh}form input,form select{padding:min(1.1vh,11px) 14px}form textarea{height:8vh}
 }
 @media (max-height:720px) and (max-width:860px){.tasks p,.home .hint,.layers p{display:none}.where address span.extra{display:none}}
-@media (max-height:480px){.js .scene{overflow:auto;align-content:start}.models,.works{grid-template-rows:auto auto 70vh auto}}
+@media (max-height:480px){.js .scene{overflow:auto;align-content:start}.models,.works{grid-template-rows:auto 70vh auto}}
+@media (max-height:480px) and (max-width:860px),(max-height:480px) and (max-aspect-ratio:1/1){.models{grid-template-rows:auto auto 70vh auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

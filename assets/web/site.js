@@ -18,7 +18,7 @@
     const light = s.matches(".piedra,.claro");
     document.body.style.setProperty("--hud", light ? "#06304a" : "#fff");
     document.body.style.setProperty("--logo", light ? "none" : "brightness(0) invert(1)");
-    links.forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + s.id));
+    links.forEach((a) => (a.hash === "#" + s.id ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
     dots.forEach((d, n) => d.classList.toggle("on", n === i));
     prev.disabled = i === 0;
     next.disabled = i === scenes.length - 1;
@@ -238,7 +238,10 @@
     if (!a) return;
     e.preventDefault();
     closeMenu();
-    go(index(a.hash.slice(1)));
+    const i = index(a.hash.slice(1));
+    go(i);
+    // Al cancelar la navegación nativa hay que mover el foco a la pantalla de destino
+    if (i >= 0 && i === cur) { scenes[i].tabIndex = -1; scenes[i].focus({ preventScroll: true }); }
   });
   const canScroll = (d) => {
     const s = scenes[cur];
@@ -246,7 +249,7 @@
   };
   let quiet = 0;
   addEventListener("wheel", (e) => {
-    if (e.ctrlKey || Math.abs(e.deltaY) < 12 || canScroll(e.deltaY)) return;
+    if (e.ctrlKey || e.target.closest("input,textarea,select") || Math.abs(e.deltaY) < 12 || canScroll(e.deltaY)) return;
     const t = performance.now(), fresh = t > quiet;
     quiet = t + 220;
     if (fresh) go(cur + Math.sign(e.deltaY));
@@ -255,7 +258,11 @@
     if (e.key === "Escape") return closeMenu();
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,textarea,select")) return;
     const d = ["ArrowDown", "PageDown"].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
-    if (d) { e.preventDefault(); go(cur + d); }
+    if (!d) return;
+    e.preventDefault();
+    // Primero se recorre el contenido de la pantalla y recién en el borde se cambia
+    if (canScroll(d)) scenes[cur].scrollBy({ top: d * scenes[cur].clientHeight * (e.key.startsWith("Arrow") ? 0.15 : 0.85) });
+    else go(cur + d);
   });
   let touch = null;
   addEventListener("touchstart", (e) => {
