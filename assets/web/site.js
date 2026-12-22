@@ -147,6 +147,16 @@
     return [x + r, y, m.L - r, m.A, x + r, y, 0, m.A, x + r, 0, r, 180];
   }
   const svg = $("#plan"), g = $("#pool"), water1 = $("#w"), sun = $("#s"), stair = $("#e"), lines = $("#l");
+  // Efecto de agua: cada forma de la pileta se copia dos veces encima, rellena con los patrones de reflejos
+  const arcs = [...stair.children];
+  const ripples = [water1, sun, ...arcs].flatMap((el) => ["agua1", "agua2"].map((id) => {
+    const use = document.createElementNS("http://www.w3.org/2000/svg", el.tagName);
+    use.style.cssText = `fill:url(#${id});stroke:none;pointer-events:none`;
+    return { el, use };
+  }));
+  // Se insertan al revés para que queden en orden detrás de cada forma
+  [...ripples].reverse().forEach(({ el, use }) => el.after(use));
+  if (reduce) svg.pauseAnimations();
   const dimL = $("#dl"), dimA = $("#da"), tL = $("#tl"), tA = $("#ta"), jac = $(".plan img");
   let state = geo(M[0]).concat(M[0].L, M[0].A, 0), sel = 0, anim = 0;
   function draw(v) {
@@ -156,8 +166,9 @@
     set(sun, { x: sx, y: sy, width: Math.max(sw, 0), height: Math.max(sh, 0) });
     const arc = (R) => `M0 ${-R}A${R} ${R} 0 0 1 0 ${R}`;
     set(stair, { transform: `translate(${cx} ${cy}) rotate(${ang})` });
-    [...stair.children].forEach((c, i) => c.setAttribute("d", r > 0.05 ? arc(r * [1, 0.68, 0.36][i]) : ""));
+    arcs.forEach((c, i) => c.setAttribute("d", r > 0.05 ? arc(r * [1, 0.68, 0.36][i]) : ""));
     set(lines, { d: steps > 0.05 ? [0.25, 0.55, 0.85].map((d) => `M${sx + Math.max(sw, 0) + d} ${wy}v${wh}`).join("") : "", opacity: steps });
+    ripples.forEach(({ el, use }) => ["x", "y", "width", "height", "d"].forEach((k) => el.hasAttribute(k) && use.setAttribute(k, el.getAttribute(k))));
     const by = A / 2 + 0.55, ax = -L / 2 - 0.55;
     set(dimL, { d: `M${-L / 2} ${by - 0.2}v.4M${-L / 2} ${by}H${L / 2}M${L / 2} ${by - 0.2}v.4` });
     set(dimA, { d: `M${ax - 0.2} ${-A / 2}h.4M${ax} ${-A / 2}V${A / 2}M${ax - 0.2} ${A / 2}h.4` });

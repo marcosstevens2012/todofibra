@@ -250,7 +250,10 @@
       <div class="stepper"><button type="button" id="mprev" aria-label="Modelo anterior">&lt;</button><output aria-live="polite">Romana Medium</output><button type="button" id="mnext" aria-label="Modelo siguiente">&gt;</button></div>
       <div class="plan">
         <svg id="plan" role="img" preserveAspectRatio="xMidYMid meet">
-          <defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#dbe7ea" stroke-width=".035"/></pattern></defs>
+          <defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#dbe7ea" stroke-width=".035"/></pattern>
+            <pattern id="agua1" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><image href="assets/web/agua.webp" width="3.2" height="3.2" opacity="0.6"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="3.2 3.2" dur="14s" repeatCount="indefinite"/></pattern>
+            <pattern id="agua2" width="4.6" height="4.6" patternUnits="userSpaceOnUse"><image href="assets/web/agua.webp" width="4.6" height="4.6" opacity="0.3"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="-4.6 4.6" dur="23s" repeatCount="indefinite"/></pattern>
+          </defs>
           <g id="pool">
             <rect x="-20" y="-20" width="40" height="40" fill="url(#grid)"/>
             <rect id="w" fill="#1596c4" stroke="#0d5a80" stroke-width=".12"/>
